@@ -1,6 +1,25 @@
 # PHASE 50 — ROUTE 4 — G0a STEP 2: THE WINDOWS ISOLATION TEST
 
-## Test design — unrun. Nothing here is a result.
+## Test design — **OUTCOME RECORDED 2026-11-25**
+
+> ### Outcome
+>
+> | | |
+> |---|---|
+> | **T1 — restricted token** | **RUN. FAILED on leg L1**, totally: ten locations, six vectors, byte-identical to the control. L2 passed vacuously; L3 passed. The restriction demonstrably applied — five privileges reduced to one |
+> | **T3 — separate local account** | **NOT RUN.** Predicted to fail at four Users-group-granted locations. A prediction, not a result; it must never be cited as "T3 failed" |
+> | **T2 — low integrity** | **NOT RUN**, and outside the agreed bound |
+> | **Search** | **CLOSED** at bounded cost. No claim that every Windows isolation mechanism is impossible |
+>
+> Full record: `PHASE_50_ROUTE_4_G0A_FINDING_T1_RESTRICTED_TOKEN.md` and
+> `PHASE_50_ROUTE_4_G0A_DECISION_ISOLATION_SEARCH_CLOSED.md`.
+>
+> The design below is retained as the record of what was planned and why.
+
+**Status language, applied throughout.** *Requirement defined* does not mean
+*implemented*. *Implementation verified* does not mean *operationally tested*.
+*Operational test passed* does not mean *the gate passed*. No wording in this
+document may be read as F8 satisfied, G0a closed, or acquisition authorised.
 
 Produced 2026-11-25 as G0a step 2 under the CEO's ordering. **Authorises
 nothing**: no tooling, no provider assessment, no acquisition, no D1/D2

@@ -1,6 +1,22 @@
 # PHASE 50 — ROUTE 4 — G0a PROCESS ENUMERATION OF THE ACQUISITION PATH
 
-## G0a ARTIFACT — evaluation candidate, not an approved architecture
+## G0a ARTIFACT — THREE-PROCESS CANDIDATE **REJECTED** 2026-11-25
+
+> **Superseded in part.** The three-process architecture described below was
+> **rejected** under the bounded-scope decision recorded in
+> `PHASE_50_ROUTE_4_G0A_DECISION_ISOLATION_SEARCH_CLOSED.md`. T1 failed leg L1
+> completely; T3 was **predicted** to fail at four Users-group-granted
+> locations and **was not run**.
+>
+> **The two-process design at §9 is now ADOPTED FOR REVIEW — not approved.**
+>
+> §§2–8 are retained as the record of what was evaluated and why. They
+> describe a rejected candidate and must not be read as a live design.
+
+**Status language, applied throughout.** *Requirement defined* does not mean
+*implemented*. *Implementation verified* does not mean *operationally tested*.
+*Operational test passed* does not mean *the gate passed*. No wording in this
+document may be read as F8 satisfied, G0a closed, or acquisition authorised.
 
 Produced 2026-11-25 under the CEO's direction to enumerate three processes
 first, with the two-process design retained as the baseline alternative.
@@ -11,57 +27,88 @@ access, no hypothesis generation. Agreement v8 remains G0-approved and
 unapproved as a whole.
 
 **Why this document exists.** Register v3 §5.7 requires the acquisition
-path's processes to be enumerated **before** the §14.14 Windows write-set
-mechanism can be assessed, because coverage is per process and per write
-path. Enumerating them turned out to do more than fix the mechanism's scope —
-**the split itself changes how much the mechanism has to prove.**
+path's processes to be enumerated **before** the agreement v8 §14.14 Windows
+write-set mechanism can be assessed, because coverage is per process and per
+write path. Enumerating them turned out to do more than fix the mechanism's
+scope — **the split itself changes how much the mechanism has to prove.**
 
 ### Two findings the CEO should see before the detail
 
-1. **§4 — the three-process design breaks agreement v8 §7.6's exhaustive
-   two-channel declaration.** A third channel appears, carrying raw validated
-   payload between processes. Adopting this architecture therefore requires an
-   **amendment to a G0-approved agreement**, not merely a G0a design note.
+1. **§4 — the three-process design would have broken agreement v8 §7.6's
+   exhaustive two-channel declaration.** A third channel appears, carrying
+   **validated market payload** between processes. Adopting this architecture
+   **would therefore have required an amendment to a G0-approved agreement**,
+   not merely a G0a design note.
 2. **§6 — OS-enforced write denial between processes of the same Windows user
    is not achievable with file ACLs**, because they share a SID. This is the
    most likely route to the three-process design proving impractical, and it
    should be tested early rather than discovered at implementation.
+   **The shared-SID limitation, together with T1's observed L1 failure and
+   the predicted T3 permission problem, closed the isolation search under the
+   bounded-scope decision. T3 was not run.** See the decision record.
 
 ---
 
 ## 1. WHAT THE SPLIT DECIDES
 
-| | Two processes | Three processes |
+> **[R] Read the right-hand column as rejected.** The three-process column
+> below records what that design **would** have delivered. It was rejected
+> 2026-11-25, so **none of it took effect** — in particular the "narrowed"
+> entry on the Windows-mechanism row never applied, and that burden now stands
+> at full weight against the two-process column. The comparison is retained
+> because it is the reasoning behind the decision, not a live option.
+
+| | Two processes — **ADOPTED FOR REVIEW** | Three processes — **REJECTED** |
 |---|---|---|
 | P1 durable write capability | **Present** | **Absent by design** |
-| F8 rejection assurance | Observe **absence of writes** on every reject path | Verify a **permission and capability boundary** |
-| Windows mechanism burden | Must establish P1 did not write, on all paths | Narrowed; still required for indirect writes |
+| F8 rejection assurance | **Both** register v3 §4.2 components — baseline-relative **artifact comparison** and **write-set observation**; the path set the latter must cover is an open G0a item | Verify a **permission and capability boundary** |
+| Windows mechanism burden | **Must establish P1 did not write, on all paths — this is the burden that now applies** | Would have been narrowed; still required for indirect writes. **Never took effect** |
 | Rejected payload reaching persistence | Prevented by P1 behaving correctly | Prevented by process and interface separation |
 | Inter-process complexity | Lower | **Higher** |
 | Principal residual risk | Audit fidelity and reject-path coverage | IPC boundary, permission configuration, OS-mediated indirect writes |
 
-**[A] The burden the two-process design carries, quantified.** Register v3
-§4.2 lists seven execution paths the audit must exercise — pass, C5 failure,
-C6 failure, malformed-entry rejection, empty return, transport error and an
-uncaught-exception path. Under two processes, **six of those are reject paths
-on which F8 rests entirely on observing an absence**, with every fidelity
-question about the Windows mechanism attached to each. Under three processes
-the structural boundary carries most of that, and the audit covers the
-residue.
+**[A] The burden the two-process design carries.** Agreement v8 §7.6
+enumerates, **at minimum**, seven execution paths that **C9's write-set
+audit** must exercise — pass, C5 failure, C6 failure, malformed-entry
+rejection, empty return, transport error and an uncaught-exception path. Six
+of the seven are reject paths. **That enumeration is C9's audit scope, and it
+is a floor rather than a closed set.** Register v3 §4.3 holds that F8 may
+share C9's **mechanism** without sharing its **scope**, so **F8's own
+execution-path set is an open G0a item** and is not settled by the count
+above.
 
-**[R] This is the same move §7.6 already makes once.** That clause converts
-*"no code dereferences this object"* — which no gate can check — into *"no
-module imports this"*, which one can. The three-way split applies the same
-conversion to **writes**: from *"no code writes rejected data"*, unverifiable
-across future edits, to *"this process cannot write there"*, enforceable and
-checkable.
+**F8 has no structural isolation boundary; its acceptance evidence must
+therefore establish both components dynamically** — register v3 §4.2's
+baseline-relative artifact comparison *and* write-set observation, neither
+component alone being F8's acceptance evidence. What the two-process design
+carries, undiminished, is that requirement in full: the write-set observation
+must establish an **absence** of writes over F8's independently defined path
+set, with every fidelity question about the Windows mechanism attaching to
+each path in it. Under three processes a structural boundary **would have**
+carried much of that and left the audit the residue — that design was
+rejected, so none of the reduction applies.
+
+**[R] This is the same move agreement v8 §7.6 already makes once.** That
+clause converts *"no code dereferences this object"* — which no gate can
+check — into *"no module imports this"*, which one can. The three-way split
+applies the same conversion to **writes**: from *"no code writes rejected
+data"*, unverifiable across future edits, to *"this process cannot write
+there"*, enforceable and checkable.
 
 ---
 
-## 2. THREE-PROCESS ENUMERATION — PREFERRED FOR EVALUATION
+## 2. THREE-PROCESS ENUMERATION — **REJECTED CANDIDATE**, RETAINED AS RECORD
 
-**[O] Preferred candidate. Not approved, and not assumed feasible until §6
-and §7 are settled against Windows evidence.**
+**[R] Rejected 2026-11-25.** This enumeration described the preferred
+candidate while §6 and §7 were open. **§6 is now settled, negatively**, and
+with it §7's item 5 — OS-enforced boundaries: T1 failed leg L1 completely, T3
+was predicted to fail and not run, and the search was closed at a bounded
+cost. **§7's items 1 to 4 remain open**; they now fall on the two-process
+design, and the general mechanism burden they bear has reverted to full
+weight (§10). **Item 3 was never narrowed by the rejected design in the first
+place** (§7), so nothing about it changed. **Nothing in §§2–8 is a live
+design.** The enumeration is retained because it is the reasoning the
+decision rests on.
 
 ### P1 — acquisition and validation
 
@@ -127,20 +174,21 @@ The three-process design has **three**:
 | # | Channel | Carries | Opens when |
 |---|---|---|---|
 | 1 | P1 → P2 result | closed result type | always |
-| **2 (new)** | **P1 → P2 validated payload** | **raw market data, post-validation** | **pass only** |
+| **2 (new)** | **P1 → P2 validated payload** | **validated market payload — after complete C5/C6 validation** | **pass only** |
 | 3 | P2 → P3 accepted dataset | the persisted dataset and summary | after persistence |
 
-**[R] Consequence.** §7.6's declaration was written for a two-process world
-and states a **global** count. It must be restated **per boundary** —
-P1→P2 and P2→P3 have different permitted channels and different contents. The
-allowlist logic of test (ii) survives intact and applies unchanged to P3; what
-changes is the enumeration it checks against.
+**[R] Consequence.** Agreement v8 §7.6's declaration was written for a
+two-process world and states a **global** count. It **would have had to be
+restated per boundary** — P1→P2 and P2→P3 would have had different permitted
+channels and different contents. The allowlist logic of test (ii) would have
+survived intact and applied unchanged to P3; what would have changed is the
+enumeration it checks against.
 
 **[O] Process point, not a drafting point.** Agreement v8 is **G0-approved**.
-Adopting the three-process architecture therefore requires an **amendment**,
-with the amendment itself subject to the standing two-way sweep (register v3
-§5.6) across descriptions, requirements, gate definitions and approval
-criteria. It should not be absorbed silently into a G0a design note.
+Adopting the three-process architecture **would therefore have required an
+amendment**, itself subject to the standing two-way sweep (register v3 §5.6)
+across descriptions, requirements, gate definitions and approval criteria.
+Such a change is not absorbed silently into a G0a design note.
 
 ---
 
@@ -174,6 +222,15 @@ data-integrity case P2's acceptance logic must handle rather than ignore.
 
 ## 6. FINDING — OS ENFORCEMENT IS THE LIKELY FEASIBILITY WALL
 
+> **[R] This section belongs to the REJECTED three-process candidate** (§2).
+> Its shared-SID prediction was borne out **experimentally by T1**, whose L1
+> failure turned on exactly that mechanism. T3's permission problem was
+> **predicted, not tested**. Those two together closed the isolation search
+> under the bounded-scope decision. **T3 was not run.** Retained as record.
+> Marked locally because §9 and other documents cross-reference this section
+> directly, and a reader arriving that way would not otherwise see the banner
+> at the head of the file.
+
 The CEO's open item 5 requires boundaries enforced by the operating system
 rather than asserted by application logic. This is where the design is most
 likely to fail, and it should be tested first.
@@ -201,9 +258,10 @@ advantage over the two-process baseline is unrealised. The advantage is
 contingent on this, not delivered by the diagram.
 
 **[R] Therefore this is the first thing G0a should test**, before the
-§14.14 mechanism choice and before any tooling design. A negative result here
-returns the project to the two-process baseline with its heavier audit burden,
-and that is a decision better taken in week one than at implementation.
+agreement v8 §14.14 mechanism choice and before any tooling design. A
+negative result here returns the project to the two-process baseline with its
+heavier audit burden, and that is a decision better taken in week one than at
+implementation.
 
 ---
 
@@ -242,8 +300,11 @@ failure modes and must not be reported as one result.
 **8.2 Dynamic write-set audit — detection, one-way.**
 - Still required, and still one-way: an unexpected write disqualifies, a clean
   audit does not establish absence under an unexercised path.
-- Exercised over register v3 §4.2's seven execution paths, including the
-  uncaught-exception path.
+- Exercised over agreement v8 §7.6's execution paths for C9's audit — **at
+  minimum** pass, C5 failure, C6 failure, malformed-entry rejection, empty
+  return, transport error and an uncaught-exception path. Seven is a **floor,
+  not a closed set**, and F8's own path set is a separate open G0a item
+  (register v3 §4.3).
 - Covers the OS-mediated routes of item 3, which the structural check cannot
   reach.
 
@@ -253,27 +314,51 @@ capability boundary.
 
 ---
 
-## 9. TWO-PROCESS BASELINE — RETAINED
+## 9. TWO-PROCESS DESIGN — ADOPTED FOR REVIEW
 
-**[R] Retained as the fallback**, to be adopted only if the three-process
-transfer boundary proves impractical or cannot be verified (§6).
+**[R] ADOPTED FOR REVIEW, 2026-11-25.** No longer a fallback in waiting: the
+three-process candidate was rejected (§6, and the decision record), so this is
+the design that goes forward. **Adopted for review is not approved**, and
+adoption discharges none of its requirements.
 
-Its burden is recorded so the fallback is not taken as equivalent: **F8 rests
-entirely on observing the absence of writes across six reject paths**, with
-the Windows mechanism's fidelity attached to each, and with no structural
-boundary behind it. The design is simpler; the assurance is weaker, and the
-weakness is concentrated exactly where register v3 §4.3 said a blind spot
-would be invisible in the artifacts.
+Its burden is recorded so adoption is not read as equivalence with the
+rejected candidate: **F8 has no structural isolation boundary, so its
+acceptance evidence must establish both of register v3 §4.2's components
+dynamically — baseline-relative artifact comparison and write-set
+observation.** The write-set observation must establish an absence of writes
+over F8's **independently defined** execution-path set, which remains an open
+G0a item and must not be inherited from C9's audit scope (register v3 §4.3),
+with the Windows mechanism's fidelity attached to each path in it. The design
+is simpler; the assurance is weaker, and the weakness is concentrated exactly
+where register v3 §4.3 said a blind spot would be invisible in the artifacts.
 
 ---
 
 ## 10. WHAT THIS DOES NOT CHANGE
 
 - **No gate passes by choosing a design.** G0a remains in progress.
-- **Three processes are preferred for evaluation, not approved**, and not
-  assumed feasible until §6 is settled on the target machine.
-- **The Windows write-set question is narrowed, not eliminated** (§7 item 3).
-- **Agreement v8 would require amendment** if this architecture is adopted
-  (§4), with the standing sweep applied.
+- **Three processes are REJECTED** under the bounded-scope decision — not
+  proven impossible. One mechanism family was tested and rejected with a
+  reason; one candidate was predicted to fail and not run; low integrity (T2)
+  remains untested and outside the agreed bound.
+- **The Windows write-set question is back at FULL WEIGHT.** The
+  three-process design would have narrowed what agreement v8 §14.14's
+  mechanism had to prove. With that design rejected, **the mechanism carries
+  the whole load again** — **F8 has no structural isolation boundary**, so its
+  acceptance evidence must establish both register v3 §4.2 components
+  dynamically: baseline-relative artifact comparison **and** write-set
+  observation. The write-set observation must cover F8's
+  **independently defined** execution-path set, itself an open G0a item that
+  must not be inherited from C9's audit scope (register v3 §4.3). This is a
+  **requirement restated, not a test passed**, and agreement v8 §14.14
+  remains open.
+- **Agreement v8 requires no amendment from this decision.** The amendment
+  anticipated at §4 was conditional on adopting the three-process
+  architecture; that architecture was rejected, A1 is **WITHDRAWN**, and
+  agreement v8 §7.6's global two-channel declaration stands as G0-approved.
+  An amendment would be owed only by a **future change that departs from the
+  architecture or the channel constraints declared in agreement v8 §7.6** —
+  and such a change would require the appropriate agreement review and
+  amendment, with the standing two-way sweep (register v3 §5.6) applied.
 - Nothing here authorises tooling, acquisition, provider assessment, D1/D2
   access or hypothesis generation.

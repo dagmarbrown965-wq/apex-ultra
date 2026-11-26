@@ -108,6 +108,38 @@ operational gates have had their implementations verified — which is precisely
 why naming C9 in G6 closed its gap, while C5's and C6's gaps need a separate
 fixture gate.
 
+**[R] F8 after the 2026-11-25 isolation decision.** The three-process
+architecture was rejected and the two-process design adopted for review, so
+there is **no structural isolation boundary behind F8**. Its acceptance
+evidence is therefore **wholly dynamic**, and §4.2 requires **both** of its
+components: **baseline-relative artifact comparison** and **write-set
+observation**. Neither alone is F8's acceptance evidence.
+
+**[R] The execution-path set over which F8 must establish its criterion
+remains an open G0a item.** It must be **independently defined** and must
+**not** be inferred from C9's audit scope. Agreement v8 §7.6 enumerates, **at
+minimum**, seven execution paths for **C9's** write-set audit — pass, C5
+failure, C6 failure, malformed-entry rejection, empty return, transport error
+and an uncaught-exception path — and that is a **floor, not a closed set**.
+§4.3 below holds that F8 and C9 may share a **mechanism** without sharing a
+**scope**: a shared audit mechanism does not establish shared scope, and a
+passing C9 audit can coexist with an F8 blind spot. **No count of paths is
+assumed for F8 by this clause.**
+
+**[V] Correction, 2026-11-26.** An earlier version of this clause stated that
+F8's evidence depended wholly on the write-set audit "across all six rejection
+paths of §4.2". Three errors: §4.2 establishes that F8's criterion is
+baseline-relative and requires **both** artifact comparison and write-set
+evidence — it enumerates **no** paths; the seven-path enumeration is in
+**agreement v8 §7.6**, as C9's audit scope and as a minimum; and applying that
+scope to F8 is exactly the inference §4.3 prohibits. Recorded rather than
+silently replaced, since deriving a scope from an audit's own enumeration is
+the self-confirming defect agreement v8 §7.6 names in the same clause.
+
+**F8's acceptance evidence is a requirement, not a passed test.** The audit is
+unimplemented and unrun, it remains **detection, one-way** (§2), and a clean
+result would establish nothing about an unexercised path.
+
 ---
 
 ## 4. THE C6 FIXTURE SUITE — MAPPED, AND v1'S SET WAS INCOMPLETE
@@ -164,6 +196,14 @@ no prohibited durable artifact**, established by:
    evidence.
 
 ### 4.3 [R] F8 and C9's audit may share a mechanism; sharing a *scope* is not established
+
+> **Updated 2026-11-25.** The process set this clause reasons over has
+> changed: the three-process split was rejected, so the scopes to be evidenced
+> are those of the **two-process** design. The reasoning is unaffected —
+> coverage is still per process and per write path, and must still be
+> evidenced for each scope separately rather than inferred from one to the
+> other. **Agreement v8 §14.14 requires no amendment**; it always stated the
+> full mechanism question, and it is that full question which now applies.
 
 C9's audit (iii) observes the **inspector** process. F8 concerns the
 **acquisition and validation pipeline** and whatever performs persistence. One

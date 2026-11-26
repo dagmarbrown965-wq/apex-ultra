@@ -135,8 +135,16 @@ document** — listed here so it is not quietly skipped.
 | `…PROCESS_ENUMERATION` §9 | Two-process is now **adopted for review**, not "retained as fallback" |
 | `…WINDOWS_ISOLATION_TEST` | Record its outcome: T1 run and failed, T3 not run, search closed |
 | Register v3 §3 | F8's gate mapping — acceptance evidence now rests wholly on the dynamic audit |
-| Register v3 §14.14 | Note that the mechanism question has reverted to full weight (§4.3) |
-| Agreement v8 | **No change required.** §7.6 stands as approved; recorded so the absence of a change is deliberate rather than overlooked |
+| Register v3 §4.3 | The process set it reasons over is now the two-process one; the per-scope reasoning is unaffected |
+| `…PROCESS_ENUMERATION` §1 and §10 | **Corrected target.** The *narrowing* claims live here, not in register v3 — the comparison row and the standing bullet both assert that the three-process design narrowed the mechanism burden. Both revert to full weight |
+| Agreement v8 | **No change required.** §7.6 stands as approved, and **§14.14 was never narrowed in the agreement** — it always stated the full mechanism question. Recorded so the absence of a change is deliberate rather than overlooked |
+
+**[V] Correction, 2026-11-25.** An earlier version of this table listed
+"Register v3 §14.14". **Register v3 has sections 1–6 only; §14.14 is in
+agreement v8.** The row pointed at nothing, and the substantive target was
+the process enumeration. Corrected above rather than silently dropped, since
+a wrong cross-reference in a committed record is the defect class this
+project keeps finding.
 
 ---
 
