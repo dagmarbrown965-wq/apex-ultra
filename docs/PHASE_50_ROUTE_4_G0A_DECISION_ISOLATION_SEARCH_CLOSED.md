@@ -103,12 +103,17 @@ Adoption is not approval.
 two-process design never depended on a capability boundary, so nothing it
 needs has been lost; but equally nothing it owes has been discharged:
 
-- **F8 now rests entirely on observing the absence of writes** across the six
-  reject paths of register v3 §4.2, with no structural boundary behind it.
-- **§14.14's Windows write-set mechanism question reverts to full weight.**
-  The three-process design would have *narrowed* what that mechanism had to
-  prove. With it rejected, the mechanism carries the whole load again, and it
-  remains the item most likely to return negative.
+- **F8 has no structural isolation boundary, so its acceptance evidence must
+  establish both of register v3 §4.2's components dynamically** —
+  baseline-relative artifact comparison **and** write-set observation.
+  Neither alone is F8's acceptance evidence. The write-set observation must
+  cover F8's **independently defined** execution-path set, which **remains an
+  open G0a item** and must **not** be inherited from C9's audit scope
+  (register v3 §4.3).
+- **Agreement v8 §14.14's Windows write-set mechanism question reverts to
+  full weight.** The three-process design would have *narrowed* what that
+  mechanism had to prove. With it rejected, the mechanism carries the whole
+  load again, and it remains the item most likely to return negative.
 - Register v3's core-dump residual (14.12), the IPC-spill question and the
   rejection-path coverage requirements are all unchanged.
 
@@ -118,6 +123,34 @@ produced it — the link deferred-fixes **A1** lost for `rest403_probe.py`.
 
 **4.5 [R] This decision does not advance any gate.** G0a remains in progress.
 G1 has not started. No provider has been assessed.
+
+**[V] Correction, 2026-11-26.** The version of 4.3 committed at `291d87c`
+read: *"F8 now rests entirely on observing the absence of writes across the
+six reject paths of register v3 §4.2, with no structural boundary behind it."*
+**Three errors, corrected above:**
+
+1. **Register v3 §4.2 enumerates no execution paths.** It establishes that
+   F8's criterion is baseline-relative rather than existential, and that F8
+   requires **both** artifact comparison and write-set evidence. The
+   seven-path enumeration — pass, C5 failure, C6 failure, malformed-entry
+   rejection, empty return, transport error and an uncaught-exception path —
+   is in **agreement v8 §7.6**, as the scope of **C9's** write-set audit, and
+   is stated there as a **minimum**, not a closed set.
+2. **"Rests entirely on observing the absence of writes" named one of
+   register v3 §4.2's two required components and dropped the other.** F8's
+   evidence is wholly dynamic, but it is artifact comparison *and* write-set
+   observation.
+3. **Applying C9's path count to F8 is the inference register v3 §4.3
+   prohibits.** That clause holds that F8 and C9 may share a *mechanism*
+   without sharing a *scope*, and that a passing C9 audit can coexist with an
+   F8 blind spot. F8's path set is an open G0a item.
+
+Recorded rather than silently replaced, for the same reason as the 2026-11-25
+correction at §5: **a wrong cross-reference in a committed record is the
+defect class this project keeps finding**, and the committed text at
+`291d87c` cannot be unwritten. Deriving a scope from an audit's own
+enumeration is also the self-confirming defect that agreement v8 §7.6 names
+in the same clause as the enumeration itself.
 
 ---
 
