@@ -401,6 +401,59 @@ behaviour, and the tool is frozen.
 
 ---
 
+# NEW — raised in the 2026-12-01 session
+
+## N16. Evidence tags misapplied in the Route 4 G0a documents
+
+**Raised 2026-12-01, on the CEO's review of the Step 5 F8 scope document.**
+
+Agreement v8 §0 defines the evidence tags: **[V]** verified fact; **[R]**
+*accepted requirement — ruled*; **[C]** conditional control; **[A]** *declared
+unvalidated assumption*; **[O]** open; **[G]** gate not yet passed. The G0a
+documents below define no tags of their own, so they inherit §0's meanings.
+**They apply [R] to the author's analysis and explanation, and [A] to
+correction-history notes** — neither of which is a ruled requirement or a
+declared assumption. A reader applying §0 would take the author's reasoning
+as binding requirement.
+
+Measured 2026-12-01. **Counting rule:** tag *uses* only; a tag inside
+backticks is a mention of the tag and is excluded.
+
+| Document | State | SHA-256 | [R] uses | [A] uses |
+|---|---|---|---:|---:|
+| `PHASE_50_ROUTE_4_G0A_FINDING_WRITE_SET_MECHANISM.md` | frozen; in `docs/` since `3f1d2e2` | `4208DF2D…` | 32 | 11 |
+| `PHASE_50_ROUTE_4_G0A_TWO_PROCESS_ENUMERATION.md` | frozen; in `docs/` since `3f1d2e2` | `465F3754…` | 35 | 12 |
+
+**Not every use is wrong.** For example, the enumeration's §1.4 tags the
+validation assignment *"[A] INFERRED"*, which is a genuine declared
+assumption. **The two frozen documents were not audited use by use**; the
+counts above are totals, not a count of misuses.
+
+**Not retagged, deliberately.** Both are frozen, and any retagging changes
+their bytes and therefore the hashes their freeze records state. Options, for
+the CEO:
+
+1. leave both as they are, with this entry as the record of the
+   inconsistency;
+2. unfreeze, audit use by use, retag, and re-freeze with new hashes; or
+3. retain both unchanged and add a separate, dated legend document stating
+   how those two documents actually use the tags.
+
+**The Step 5 F8 scope document was retagged before its freeze**, on the
+CEO's direction: [R] kept only where a passage records a ruling, [A] only
+where it declares an unvalidated assumption, analysis and correction history
+left untagged. Its own §0.2 records the convention.
+
+**Same family as N12, and no longer mirror-only.** When this entry was first
+drafted, the finding, the enumeration and the Step 5 document existed only in
+the Claude project mirror. All three were installed in `docs/` and committed
+at `3f1d2e2` on 2026-12-01, and pushed the same evening. The inconsistency
+recorded here is therefore now part of the repository's own record. The
+finding's earlier single-file installer was never run; the five-document
+install superseded it.
+
+---
+
 # INCIDENT
 
 ## I1. Phase 46 dataset deleted by a wildcard, 2026-11-16
@@ -549,3 +602,9 @@ intentional: the backup benefits from sync, the repo does not.
   with no caller-settable window — which is why Route 4's acquisition path
   must be a different mechanism and the tool is now frozen. That finding lives
   in the Route 4 agreement, not here.
+* **2026-12-01** — N16 raised on the CEO's review of the Route 4 G0a Step 5
+  document: two frozen G0a documents use [R] and [A] against agreement v8 §0's
+  meanings. Recorded, not retagged. The same day the write-set finding, the
+  two-process enumeration, Step 5, the register v3 revision and the Step 5
+  erratum were installed and pushed (`3f1d2e2`), followed by the 4 December
+  decision brief and its install record (`5848322`).
